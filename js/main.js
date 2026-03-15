@@ -9,11 +9,13 @@ window.addEventListener('load', () => {
     if (pct >= 100) {
       pct = 100;
       clearInterval(interval);
-      setTimeout(() => {
-        loader.style.opacity = '0';
-        loader.style.transition = 'opacity 0.5s ease';
-        setTimeout(() => loader.style.display = 'none', 500);
-      }, 300);
+      if (loader) {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          loader.style.transition = 'opacity 0.5s ease';
+          setTimeout(() => loader.style.display = 'none', 500);
+        }, 300);
+      }
     }
     if (bar) bar.style.width = pct + '%';
     if (pctEl) pctEl.textContent = Math.floor(pct) + '%';
@@ -46,23 +48,32 @@ document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el =>
 // ==================== NAVIGATION ====================
 const navLinks = document.querySelectorAll('.nav-links a');
 const pages = document.querySelectorAll('.page');
+const navMenu = document.querySelector('.nav-links');
+const navHamburger = document.querySelector('.nav-hamburger');
 
-function showPage(pageId) {
+function showPage(pageId, updateHistory = true) {
   pages.forEach(p => p.classList.remove('active'));
   navLinks.forEach(a => a.classList.remove('active'));
-  const target = document.getElementById(pageId);
+  const target = document.getElementById(pageId) || document.getElementById('home');
+  const activePage = target ? target.id : 'home';
   if (target) {
     target.classList.add('active');
     window.scrollTo(0, 0);
   }
   navLinks.forEach(a => {
-    if (a.dataset.page === pageId) a.classList.add('active');
+    if (a.dataset.page === activePage) a.classList.add('active');
   });
-  if (pageId === 'home') initThreeJS();
-  if (pageId === 'skills') animateSkillBars();
-  if (pageId === 'achievements') animateCounters();
+  if (activePage === 'home') initThreeJS();
+  if (activePage === 'skills') animateSkillBars();
+  if (activePage === 'achievements') animateCounters();
   observeTimeline();
-  history.pushState({page: pageId}, '', '#' + pageId);
+  if (updateHistory) {
+    try {
+      history.pushState({ page: activePage }, '', '#' + activePage);
+    } catch (_) {
+      window.location.hash = activePage;
+    }
+  }
 }
 
 navLinks.forEach(a => {
@@ -70,23 +81,25 @@ navLinks.forEach(a => {
     e.preventDefault();
     showPage(a.dataset.page);
     // close mobile menu
-    document.querySelector('.nav-links').classList.remove('open');
+    if (navMenu) navMenu.classList.remove('open');
   });
 });
 
-document.querySelector('.nav-hamburger').addEventListener('click', () => {
-  document.querySelector('.nav-links').classList.toggle('open');
-});
+if (navHamburger && navMenu) {
+  navHamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+}
 
 // Handle browser back/forward
 window.addEventListener('popstate', e => {
   const page = (e.state && e.state.page) || 'home';
-  showPage(page);
+  showPage(page, false);
 });
 
 // Navigate from hash on load
 const hash = window.location.hash.replace('#', '');
-showPage(hash || 'home');
+showPage(hash || 'home', false);
 
 // ==================== THREE.JS BACKGROUND ====================
 let threeInit = false;
@@ -181,6 +194,12 @@ function initThreeJS() {
   animate();
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && document.getElementById('home')?.classList.contains('active')) {
+    initThreeJS();
+  }
+});
+
 // ==================== PARTICLES BACKGROUND ====================
 const pCanvas = document.getElementById('particles-canvas');
 if (pCanvas) {
@@ -251,7 +270,7 @@ function typeLoop() {
   }
   setTimeout(typeLoop, deleting ? 50 : 90);
 }
-setTimeout(typeLoop, 2500);
+setTimeout(typeLoop, 1200);
 
 // ==================== SKILL BARS ====================
 function animateSkillBars() {
@@ -277,7 +296,7 @@ function animateCounters() {
 // ==================== TIMELINE INTERSECTION OBSERVER ====================
 function observeTimeline() {
   const items = document.querySelectorAll('.timeline-item');
-  if (!items.length) return;
+  if (!items.length || typeof IntersectionObserver === 'undefined') return;
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add('visible');
@@ -339,16 +358,22 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 });
 
 // ==================== SCROLL REVEAL ====================
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.animation = 'pageFadeIn 0.6s ease forwards';
-      e.target.style.opacity = '1';
-    }
-  });
-}, { threshold: 0.1 });
+if (typeof IntersectionObserver !== 'undefined') {
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'pageFadeIn 0.6s ease forwards';
+        e.target.style.opacity = '1';
+      }
+    });
+  }, { threshold: 0.1 });
 
-document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
-  el.style.opacity = '0';
-  revealObs.observe(el);
-});
+  document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
+    el.style.opacity = '0';
+    revealObs.observe(el);
+  });
+} else {
+  document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
+    el.style.opacity = '1';
+  });
+}
