@@ -9,13 +9,11 @@ window.addEventListener('load', () => {
     if (pct >= 100) {
       pct = 100;
       clearInterval(interval);
-      if (loader) {
-        setTimeout(() => {
-          loader.style.opacity = '0';
-          loader.style.transition = 'opacity 0.5s ease';
-          setTimeout(() => loader.style.display = 'none', 500);
-        }, 300);
-      }
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.style.display = 'none', 500);
+      }, 300);
     }
     if (bar) bar.style.width = pct + '%';
     if (pctEl) pctEl.textContent = Math.floor(pct) + '%';
@@ -48,32 +46,23 @@ document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el =>
 // ==================== NAVIGATION ====================
 const navLinks = document.querySelectorAll('.nav-links a');
 const pages = document.querySelectorAll('.page');
-const navMenu = document.querySelector('.nav-links');
-const navHamburger = document.querySelector('.nav-hamburger');
 
-function showPage(pageId, updateHistory = true) {
+function showPage(pageId) {
   pages.forEach(p => p.classList.remove('active'));
   navLinks.forEach(a => a.classList.remove('active'));
-  const target = document.getElementById(pageId) || document.getElementById('home');
-  const activePage = target ? target.id : 'home';
+  const target = document.getElementById(pageId);
   if (target) {
     target.classList.add('active');
     window.scrollTo(0, 0);
   }
   navLinks.forEach(a => {
-    if (a.dataset.page === activePage) a.classList.add('active');
+    if (a.dataset.page === pageId) a.classList.add('active');
   });
-  if (activePage === 'home') initThreeJS();
-  if (activePage === 'skills') animateSkillBars();
-  if (activePage === 'achievements') animateCounters();
+  if (pageId === 'home') initThreeJS();
+  if (pageId === 'skills') animateSkillBars();
+  if (pageId === 'achievements') animateCounters();
   observeTimeline();
-  if (updateHistory) {
-    try {
-      history.pushState({ page: activePage }, '', '#' + activePage);
-    } catch (_) {
-      window.location.hash = activePage;
-    }
-  }
+  history.pushState({page: pageId}, '', '#' + pageId);
 }
 
 navLinks.forEach(a => {
@@ -81,124 +70,125 @@ navLinks.forEach(a => {
     e.preventDefault();
     showPage(a.dataset.page);
     // close mobile menu
-    if (navMenu) navMenu.classList.remove('open');
+    document.querySelector('.nav-links').classList.remove('open');
   });
 });
 
-if (navHamburger && navMenu) {
-  navHamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-  });
-}
+document.querySelector('.nav-hamburger').addEventListener('click', () => {
+  document.querySelector('.nav-links').classList.toggle('open');
+});
 
 // Handle browser back/forward
 window.addEventListener('popstate', e => {
   const page = (e.state && e.state.page) || 'home';
-  showPage(page, false);
+  showPage(page);
 });
 
 // Navigate from hash on load
 const hash = window.location.hash.replace('#', '');
-showPage(hash || 'home', false);
+showPage(hash || 'home');
 
 // ==================== THREE.JS BACKGROUND ====================
 let threeInit = false;
-function initThreeJS() {
-  if (threeInit) return;
-  threeInit = true;
-  if (typeof THREE === 'undefined') return;
+let threeAnimating = false;
+let threeRenderer = null, threeScene = null, threeCamera = null, threeShapes = [], threeT = 0;
+let threeMouseX = 0, threeMouseY = 0;
 
-  const canvas = document.getElementById('three-canvas');
-  if (!canvas) return;
-
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 30;
-
-  // Floating geometric shapes
-  const shapes = [];
-  const geometries = [
-    new THREE.OctahedronGeometry(2, 0),
-    new THREE.TetrahedronGeometry(2, 0),
-    new THREE.IcosahedronGeometry(1.5, 0),
-  ];
-  const colors = [0x00f5ff, 0xff00ff, 0x00ff88, 0xff6b00];
-
-  for (let i = 0; i < 20; i++) {
-    const geo = geometries[Math.floor(Math.random() * geometries.length)];
-    const mat = new THREE.MeshBasicMaterial({
-      color: colors[Math.floor(Math.random() * colors.length)],
-      wireframe: true,
-      transparent: true,
-      opacity: 0.15 + Math.random() * 0.1
-    });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(
-      (Math.random() - 0.5) * 80,
-      (Math.random() - 0.5) * 50,
-      (Math.random() - 0.5) * 40
-    );
-    mesh.userData = {
-      rotX: (Math.random() - 0.5) * 0.01,
-      rotY: (Math.random() - 0.5) * 0.01,
-      floatY: Math.random() * Math.PI * 2,
-      floatSpeed: 0.002 + Math.random() * 0.003
-    };
-    scene.add(mesh);
-    shapes.push(mesh);
+function threeAnimate() {
+  if (!document.getElementById('home').classList.contains('active')) {
+    threeAnimating = false;
+    return;
   }
-
-  // Particle system
-  const ptCount = 500;
-  const ptGeo = new THREE.BufferGeometry();
-  const positions = new Float32Array(ptCount * 3);
-  for (let i = 0; i < ptCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 120;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
-  }
-  ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const ptMat = new THREE.PointsMaterial({ color: 0x00f5ff, size: 0.15, transparent: true, opacity: 0.4 });
-  scene.add(new THREE.Points(ptGeo, ptMat));
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+  requestAnimationFrame(threeAnimate);
+  threeT += 0.005;
+  threeShapes.forEach(s => {
+    s.rotation.x += s.userData.rotX;
+    s.rotation.y += s.userData.rotY;
+    s.position.y += Math.sin(threeT + s.userData.floatY) * s.userData.floatSpeed;
   });
-
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!document.getElementById('home').classList.contains('active')) return;
-    t += 0.005;
-    shapes.forEach(s => {
-      s.rotation.x += s.userData.rotX;
-      s.rotation.y += s.userData.rotY;
-      s.position.y += Math.sin(t + s.userData.floatY) * s.userData.floatSpeed;
-    });
-    camera.position.x += (mouseX * 10 - camera.position.x) * 0.05;
-    camera.position.y += (-mouseY * 6 - camera.position.y) * 0.05;
-    renderer.render(scene, camera);
-  }
-  animate();
+  threeCamera.position.x += (threeMouseX * 10 - threeCamera.position.x) * 0.05;
+  threeCamera.position.y += (-threeMouseY * 6 - threeCamera.position.y) * 0.05;
+  threeRenderer.render(threeScene, threeCamera);
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && document.getElementById('home')?.classList.contains('active')) {
-    initThreeJS();
+function initThreeJS() {
+  if (typeof THREE === 'undefined') return;
+
+  if (!threeInit) {
+    threeInit = true;
+
+    const canvas = document.getElementById('three-canvas');
+    if (!canvas) return;
+
+    threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    threeRenderer.setSize(window.innerWidth, window.innerHeight);
+    threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    threeScene = new THREE.Scene();
+    threeCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    threeCamera.position.z = 30;
+
+    const geometries = [
+      new THREE.OctahedronGeometry(2, 0),
+      new THREE.TetrahedronGeometry(2, 0),
+      new THREE.IcosahedronGeometry(1.5, 0),
+    ];
+    const colors = [0x00f5ff, 0xff00ff, 0x00ff88, 0xff6b00];
+
+    for (let i = 0; i < 20; i++) {
+      const geo = geometries[Math.floor(Math.random() * geometries.length)];
+      const mat = new THREE.MeshBasicMaterial({
+        color: colors[Math.floor(Math.random() * colors.length)],
+        wireframe: true,
+        transparent: true,
+        opacity: 0.15 + Math.random() * 0.1
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        (Math.random() - 0.5) * 80,
+        (Math.random() - 0.5) * 50,
+        (Math.random() - 0.5) * 40
+      );
+      mesh.userData = {
+        rotX: (Math.random() - 0.5) * 0.01,
+        rotY: (Math.random() - 0.5) * 0.01,
+        floatY: Math.random() * Math.PI * 2,
+        floatSpeed: 0.002 + Math.random() * 0.003
+      };
+      threeScene.add(mesh);
+      threeShapes.push(mesh);
+    }
+
+    const ptCount = 500;
+    const ptGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(ptCount * 3);
+    for (let i = 0; i < ptCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 120;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    }
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const ptMat = new THREE.PointsMaterial({ color: 0x00f5ff, size: 0.15, transparent: true, opacity: 0.4 });
+    threeScene.add(new THREE.Points(ptGeo, ptMat));
+
+    document.addEventListener('mousemove', e => {
+      threeMouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      threeMouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+    });
+
+    window.addEventListener('resize', () => {
+      threeCamera.aspect = window.innerWidth / window.innerHeight;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
   }
-});
+
+  // Restart animation loop if it has stopped
+  if (!threeAnimating) {
+    threeAnimating = true;
+    threeAnimate();
+  }
+}
 
 // ==================== PARTICLES BACKGROUND ====================
 const pCanvas = document.getElementById('particles-canvas');
@@ -270,7 +260,7 @@ function typeLoop() {
   }
   setTimeout(typeLoop, deleting ? 50 : 90);
 }
-setTimeout(typeLoop, 1200);
+setTimeout(typeLoop, 2500);
 
 // ==================== SKILL BARS ====================
 function animateSkillBars() {
@@ -296,7 +286,7 @@ function animateCounters() {
 // ==================== TIMELINE INTERSECTION OBSERVER ====================
 function observeTimeline() {
   const items = document.querySelectorAll('.timeline-item');
-  if (!items.length || typeof IntersectionObserver === 'undefined') return;
+  if (!items.length) return;
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add('visible');
@@ -358,22 +348,16 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 });
 
 // ==================== SCROLL REVEAL ====================
-if (typeof IntersectionObserver !== 'undefined') {
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.animation = 'pageFadeIn 0.6s ease forwards';
-        e.target.style.opacity = '1';
-      }
-    });
-  }, { threshold: 0.1 });
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animation = 'pageFadeIn 0.6s ease forwards';
+      e.target.style.opacity = '1';
+    }
+  });
+}, { threshold: 0.1 });
 
-  document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
-    el.style.opacity = '0';
-    revealObs.observe(el);
-  });
-} else {
-  document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
-    el.style.opacity = '1';
-  });
-}
+document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-card').forEach(el => {
+  el.style.opacity = '0';
+  revealObs.observe(el);
+});
