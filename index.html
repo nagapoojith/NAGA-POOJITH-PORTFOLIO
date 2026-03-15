@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAGA POOJITH T N | Portfolio</title>
+  <meta name="description" content="Aspiring Software Engineer | Competitive Programmer | AI & IoT Developer" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">WELCOME TO MY PORTFOLIO</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-pct">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- BACKGROUNDS -->
+<canvas id="particles-canvas"></canvas>
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home" onclick="showPage('home');return false;">NAGA POOJITH </a>
+  <ul class="nav-links">
+    <li><a href="#home" data-page="home" class="active">Home</a></li>
+    <li><a href="#about" data-page="about">About</a></li>
+    <li><a href="#skills" data-page="skills">Skills</a></li>
+    <li><a href="#projects" data-page="projects">Projects</a></li>
+    <li><a href="#internships" data-page="internships">Experience</a></li>
+    <li><a href="#achievements" data-page="achievements">Achievements</a></li>
+    <li><a href="#certifications" data-page="certifications">Certs</a></li>
+    <li><a href="#resume" data-page="resume">Resume</a></li>
+    <li><a href="#contact" data-page="contact">Contact</a></li>
+  </ul>
+  <div class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home" class="page active">
+  <canvas id="three-canvas"></canvas>
+  <div class="home-content">
+    <p class="home-greeting">WELCOME TO MY PORTFOLIO</p>
+    <h5 class="home-name">
+      <span class="name-naga">NAGA POOJITH T N  </span>
+    </h5>
+    <p class="home-title">Aspiring Software Engineer &nbsp;|&nbsp; Competitive Programmer &nbsp;|&nbsp; AI & IoT Developer</p>
+    <div class="home-typing-wrap">
+      <span class="typing-prefix">&gt; &nbsp;</span>
+      <span class="typing-text"></span>
+      <span class="typing-cursor"></span>
+    </div>
+    <div class="home-btns">
+      <a href="#projects" class="btn btn-primary" onclick="showPage('projects');return false;">
+        <span>⬡</span> View Projects
+      </a>
+      <a href="NAGA_POOJITH_T_N_FlowCV_Resume_2026-03-14__6_.pdf" download class="btn btn-outline">
+        <span>↓</span> Download Resume
+      </a>
+      <a href="https://github.com/nagapoojith" target="_blank" class="btn btn-magenta">
+        <span>⌥</span> GitHub
+      </a>
+      <a href="#contact" class="btn btn-outline" onclick="showPage('contact');return false;">
+        <span>✉</span> Contact Me
+      </a>
+    </div>
+    <div class="home-socials">
+      <a href="https://github.com/nagapoojith" target="_blank" class="social-icon" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.01-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.21.7.82.58C20.56 21.8 24 17.31 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/naga-poojith-11a1842ba?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon" title="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+      </a>
+      <a href="https://leetcode.com/nagapoojith27" target="_blank" class="social-icon" title="LeetCode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+      </a>
+      <a href="https://www.codechef.com/users/nagapoojith27" target="_blank" class="social-icon" title="CodeChef">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.257.004C5.23.287.488 5.23.035 11.257c-.453 6.168 4.38 11.6 10.548 11.6h2.917c6.168 0 11-5.432 10.548-11.6C23.595 5.23 18.853.287 12.826.004h-1.57zm-.256 1.94h2.08c5.148.27 9.137 4.52 9.025 9.653-.118 5.37-4.562 9.676-9.934 9.535-5.373.14-9.817-4.165-9.934-9.535-.115-5.134 3.872-9.383 9.02-9.654l-.257.001z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="home-stats">
+    <div class="stat-item">
+      <div class="stat-number">700+</div>
+      <div class="stat-label">LeetCode</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">750+</div>
+      <div class="stat-label">CodeChef</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">365</div>
+      <div class="stat-label">Day Streak</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+  </div>
+  <div class="home-scroll" onclick="showPage('about')">
+    <span class="scroll-text">SCROLL DOWN</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="about" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 01. about</p>
+      <h2 class="section-title">Who Am I</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+<div class="about-avatar">
+
+  <picture>
+    <source srcset="taj.jpg 1200w"
+            sizes="(max-width:600px) 80vw, (max-width:900px) 40vw, 240px">
+    <img src="taj.jpg" alt="Naga Poojith" loading="lazy" onerror="this.onerror=null;this.src='assets/taj.jpg';">
+  </picture>
+
+</div>
+
+<div class="about-badges">
+
+  <span class="badge badge-cyan">C++</span>
+  <span class="badge badge-magenta">Python</span>
+  <span class="badge badge-green">Java</span>
+  <span class="badge badge-orange">IoT</span>
+  <span class="badge badge-blue">AI/ML</span>
+  <span class="badge badge-cyan">RAG</span>
+  <span class="badge badge-magenta">Blockchain</span>
+  <span class="badge badge-green">NLP</span>
+
+</div>
+
+<div class="edu-card" style="margin-top:1.5rem;">
+  <h4>🎓 Education</h4>
+  <p><strong style="color:var(--text-primary)">B.E in Computer Science Engineering</strong></p>
+  <p>Chennai Institute of Technology</p>
+  <p style="color:var(--cyan);margin-top:0.3rem;font-size:0.8rem;">2024 – 2028</p>
+</div>
+      </div>
+      <div class="about-content">
+        <h2>NAGA POOJITH T N</h2>
+        <p class="subtitle">Aspiring Software Engineer · Competitive Programmer · AI & IoT Developer</p>
+        <p>
+          A passionate Computer Science Engineering student with expertise in C++, Java, and Python. 
+          My foundation in Data Structures and Algorithms drives me to solve complex problems efficiently 
+          and innovate across domains from IoT hardware to AI systems.
+        </p>
+        <p>
+          I've solved <strong style="color:var(--cyan)">700+ LeetCode</strong> problems and 
+          <strong style="color:var(--magenta)">750+ CodeChef</strong> problems, 
+          earning a legendary 365-day coding streak — a testament to my consistency and algorithmic thinking.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">🤖</div>
+            <div class="highlight-text">Built <strong>AI/RAG systems</strong> using LangChain, Ollama, ChromaDB</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">📡</div>
+            <div class="highlight-text">Developed <strong>IoT-based NICU monitoring</strong> with real-time ML alerts</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">⛓️</div>
+            <div class="highlight-text">Built <strong>Cardano blockchain</strong> decentralized payment engine</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🌍</div>
+            <div class="highlight-text"><strong>Multilingual NLP</strong> disaster alert system with 16 languages</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🏆</div>
+            <div class="highlight-text">Hackathon finalist at <strong>IIT Madras, IIT Delhi, IIT Guwahati, Cardano Asia</strong></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="#projects" class="btn btn-primary" onclick="showPage('projects');return false;">View Projects</a>
+          <a href="#contact" class="btn btn-outline" onclick="showPage('contact');return false;">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== SKILLS PAGE ==================== -->
+<div id="skills" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 02. skills</p>
+      <h2 class="section-title">Technical Arsenal</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Programming Languages</div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">C++</div><div class="skill-level"><div class="skill-level-bar" data-level="90"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-level"><div class="skill-level-bar" data-level="85"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">☕</div><div class="skill-name">Java</div><div class="skill-level"><div class="skill-level-bar" data-level="75"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Web Technologies</div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">HTML5</div><div class="skill-level"><div class="skill-level-bar" data-level="85"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div><div class="skill-level"><div class="skill-level-bar" data-level="80"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">JavaScript</div><div class="skill-level"><div class="skill-level-bar" data-level="72"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">AI / ML & Data</div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">RAG Systems</div><div class="skill-level"><div class="skill-level-bar" data-level="80"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">💬</div><div class="skill-name">NLP</div><div class="skill-level"><div class="skill-level-bar" data-level="72"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🔗</div><div class="skill-name">LangChain</div><div class="skill-level"><div class="skill-level-bar" data-level="75"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">ChromaDB</div><div class="skill-level"><div class="skill-level-bar" data-level="70"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🦙</div><div class="skill-name">Ollama / LLMs</div><div class="skill-level"><div class="skill-level-bar" data-level="72"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Hardware & Cloud</div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">📡</div><div class="skill-name">IoT Systems</div><div class="skill-level"><div class="skill-level-bar" data-level="78"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">AWS IoT Cloud</div><div class="skill-level"><div class="skill-level-bar" data-level="65"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">⛓️</div><div class="skill-name">Blockchain</div><div class="skill-level"><div class="skill-level-bar" data-level="68"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Developer Tools & Standards</div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">🐙</div><div class="skill-name">Git / GitHub</div><div class="skill-level"><div class="skill-level-bar" data-level="85"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">💻</div><div class="skill-name">VS Code</div><div class="skill-level"><div class="skill-level-bar" data-level="90"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">♿</div><div class="skill-name">Section 508</div><div class="skill-level"><div class="skill-level-bar" data-level="80"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🖥️</div><div class="skill-name">Streamlit</div><div class="skill-level"><div class="skill-level-bar" data-level="75"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PROJECTS PAGE ==================== -->
+<div id="projects" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 03. projects</p>
+      <h2 class="section-title">Featured Work</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-filter">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="iot">IOT</button>
+      <button class="filter-btn" data-filter="ai">AI / ML</button>
+      <button class="filter-btn" data-filter="blockchain">BLOCKCHAIN</button>
+      <button class="filter-btn" data-filter="web">WEB</button>
+      <button class="filter-btn" data-filter="nlp">NLP</button>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card" data-category="iot">
+        <div class="project-banner">
+          <div class="project-banner-bg" style="background:radial-gradient(ellipse,rgba(0,255,136,0.3),transparent 70%)"></div>
+          <span class="project-banner-icon">👶</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-iot">IOT</span>
+            <span class="project-tag tag-ai">ML</span>
+            <span class="project-tag tag-ai">HARDWARE</span>
+          </div>
+          <h3 class="project-title">NeoGuard – Neonatal Monitoring System</h3>
+          <p class="project-desc">IoT-based NICU monitoring system tracking neonatal vital signs using MAX30102 (HR, SpO₂), DS18B20 (Body Temp), and DHT11 sensors with real-time dashboards.</p>
+          <ul class="project-features">
+            <li>Automatic abnormal vital alerts with multi-level escalation</li>
+            <li>ML-based cry detection & neonatal risk scoring</li>
+            <li>Feeding tracking & shift handover management</li>
+            <li>Hospital-grade reports & multilingual AI chatbot</li>
+            <li>Voice assistant & hospital map navigation</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span class="badge badge-green">MAX30102</span>
+          <span class="badge badge-cyan">DS18B20</span>
+          <span class="badge badge-magenta">DHT11</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card" data-category="nlp">
+        <div class="project-banner">
+          <div class="project-banner-bg" style="background:radial-gradient(ellipse,rgba(255,0,255,0.3),transparent 70%)"></div>
+          <span class="project-banner-icon">🌐</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-nlp">NLP</span>
+            <span class="project-tag tag-ai">AI</span>
+          </div>
+          <h3 class="project-title">Multilingual Disaster Alert System</h3>
+          <p class="project-desc">NLP-based system that generates multilingual emergency alerts from incoming disaster data, reaching users in their native language automatically.</p>
+          <ul class="project-features">
+            <li>Location-based alert targeting with GPS integration</li>
+            <li>Automatic safety instructions generation</li>
+            <li>Translation into 16 languages via OpenAI API</li>
+            <li>Email alerts dispatched via Brevo API</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span class="badge badge-magenta">Python</span>
+          <span class="badge badge-cyan">OpenAI</span>
+          <span class="badge badge-orange">Brevo API</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card" data-category="blockchain">
+        <div class="project-banner">
+          <div class="project-banner-bg" style="background:radial-gradient(ellipse,rgba(255,107,0,0.3),transparent 70%)"></div>
+          <span class="project-banner-icon">⛓️</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-blockchain">BLOCKCHAIN</span>
+            <span class="project-tag tag-blockchain">CARDANO</span>
+          </div>
+          <h3 class="project-title">Decentralized Auto-Pay Subscription Engine</h3>
+          <p class="project-desc">Blockchain-based automated recurring payment system built on the Cardano network, eliminating centralized payment gateways entirely.</p>
+          <ul class="project-features">
+            <li>Decentralized recurring payments via smart contracts</li>
+            <li>Trustless subscription management</li>
+            <li>Transparent on-chain transaction execution</li>
+            <li>Grand Finale finalist – Cardano Asia IBW Hackathon</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span class="badge badge-orange">Cardano</span>
+          <span class="badge badge-magenta">Smart Contracts</span>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card" data-category="ai">
+        <div class="project-banner">
+          <div class="project-banner-bg" style="background:radial-gradient(ellipse,rgba(0,245,255,0.3),transparent 70%)"></div>
+          <span class="project-banner-icon">🤖</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-rag">RAG</span>
+            <span class="project-tag tag-ai">AI</span>
+            <span class="project-tag tag-ai">AGENTIC</span>
+          </div>
+          <h3 class="project-title">Agentic AI RAG Chatbot</h3>
+          <p class="project-desc">Intelligent chatbot that retrieves knowledge from a vector database and performs real-time internet search to generate context-aware, grounded responses.</p>
+          <ul class="project-features">
+            <li>Vector database retrieval with ChromaDB</li>
+            <li>Real-time internet search integration</li>
+            <li>Context-aware responses via Llama 3.2</li>
+            <li>Streamlit-based interactive UI</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span class="badge badge-cyan">LangChain</span>
+          <span class="badge badge-magenta">Ollama</span>
+          <span class="badge badge-green">ChromaDB</span>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card" data-category="web">
+        <div class="project-banner">
+          <div class="project-banner-bg" style="background:radial-gradient(ellipse,rgba(0,102,255,0.3),transparent 70%)"></div>
+          <span class="project-banner-icon">✈️</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-web">WEB</span>
+            <span class="project-tag tag-web">ACCESSIBILITY</span>
+          </div>
+          <h3 class="project-title">AeroReserve Flight Booking System</h3>
+          <p class="project-desc">Accessible flight booking website fully implementing Section 508 accessibility standards, ensuring usability for people with all types of disabilities.</p>
+          <ul class="project-features">
+            <li>Full Section 508 WCAG accessibility compliance</li>
+            <li>Screen reader optimized navigation</li>
+            <li>Keyboard-only navigation support</li>
+            <li>ARIA labels and semantic HTML structure</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span class="badge badge-blue">HTML5</span>
+          <span class="badge badge-cyan">CSS3</span>
+          <span class="badge badge-green">Section 508</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== INTERNSHIPS PAGE ==================== -->
+<div id="internships" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 04. experience</p>
+      <h2 class="section-title">Internship Timeline</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item glass-card">
+        <div class="timeline-dot" style="background:var(--cyan);box-shadow:var(--glow-cyan)"></div>
+        <div class="timeline-date">APR 2025 – NOV 2025</div>
+        <div class="timeline-company">SITHAFAL TECHNOLOGIES PVT LTD</div>
+        <div class="timeline-role">AI / ML Internship &nbsp;· &nbsp;Tirupati, AP, India</div>
+        <div class="timeline-desc">
+          Gained hands-on experience with <strong style="color:var(--cyan)">Retrieval-Augmented Generation (RAG)</strong> pipelines — including document processing, embedding generation, vector database retrieval, and LLM response generation. Built end-to-end RAG systems using LangChain and ChromaDB.
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="badge badge-cyan">RAG</span>
+          <span class="badge badge-magenta">LangChain</span>
+          <span class="badge badge-green">ChromaDB</span>
+          <span class="badge badge-orange">LLMs</span>
+        </div>
+      </div>
+
+      <div class="timeline-item glass-card">
+        <div class="timeline-dot" style="background:var(--magenta);box-shadow:var(--glow-magenta)"></div>
+        <div class="timeline-date">JUL 2025 – SEP 2025</div>
+        <div class="timeline-company">AWS IOT CLOUD ENGINEER</div>
+        <div class="timeline-role">Virtual Internship – Cohort 13</div>
+        <div class="timeline-desc">
+          Gained foundational knowledge in <strong style="color:var(--magenta)">AWS IoT services</strong>, cloud architecture for connected devices, and real-time IoT data processing pipelines. Explored device management, shadow state, and MQTT messaging.
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="badge badge-orange">AWS IoT</span>
+          <span class="badge badge-cyan">Cloud Architecture</span>
+          <span class="badge badge-green">MQTT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item glass-card">
+        <div class="timeline-dot" style="background:var(--green);box-shadow:var(--glow-green)"></div>
+        <div class="timeline-date">MAY 2025 – JUN 2025</div>
+        <div class="timeline-company">PRODIGY INFOTECH</div>
+        <div class="timeline-role">Software Development Internship</div>
+        <div class="timeline-desc">
+          Completed programming tasks strengthening <strong style="color:var(--green)">C++ fundamentals</strong> — Calculator, Number Guessing Game, Contact Management System, and Sudoku Solver. Focused on data structures, algorithms, and clean code practices.
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="badge badge-green">C++</span>
+          <span class="badge badge-cyan">DSA</span>
+          <span class="badge badge-magenta">Algorithms</span>
+        </div>
+      </div>
+
+      <div class="timeline-item glass-card">
+        <div class="timeline-dot" style="background:var(--orange);box-shadow:0 0 20px rgba(255,107,0,0.5)"></div>
+        <div class="timeline-date">FEB 2025 – MAR 2025</div>
+        <div class="timeline-company">COGNIFYZ TECHNOLOGIES</div>
+        <div class="timeline-role">Web Development Internship</div>
+        <div class="timeline-desc">
+          Developed an accessible flight booking website using HTML implementing <strong style="color:var(--orange)">Section 508 accessibility</strong> standards, ensuring the platform is fully usable by people with visual, auditory, motor, and cognitive disabilities.
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="badge badge-orange">HTML5</span>
+          <span class="badge badge-cyan">Section 508</span>
+          <span class="badge badge-green">Accessibility</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== ACHIEVEMENTS PAGE ==================== -->
+<div id="achievements" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 05. achievements</p>
+      <h2 class="section-title">Milestones & Awards</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="counters-row">
+      <div class="counter-card">
+        <div class="counter-number" data-target="700" data-suffix="+">0</div>
+        <div class="counter-label">LeetCode Problems</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="750" data-suffix="+">0</div>
+        <div class="counter-label">CodeChef Problems</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="365">0</div>
+        <div class="counter-label">Day Coding Streak</div>
+      </div>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <div class="achievement-icon">🏆</div>
+        <h3 class="achievement-title">Cardano Asia IBW Edition Hackathon 2025 – Grand Finale</h3>
+        <p class="achievement-desc">Shortlisted for the 30-Hour Offline Grand Finale in Bangalore, among selected top teams across Asia. Built a blockchain-based auto-payment subscription system on Cardano.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-orange">Bangalore 2025</span> <span class="badge badge-cyan">Top Teams Asia</span></div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">⚡</div>
+        <h3 class="achievement-title">IIT Delhi Hackathon – Code & Conquer MVP Round</h3>
+        <p class="achievement-desc">Qualified for the MVP round of Code & Conquer — The 24-Hour National Hackathon organized by FairSeat × IIT Delhi. Competed among top engineering students nationwide.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-magenta">IIT Delhi</span> <span class="badge badge-cyan">National</span></div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🧠</div>
+        <h3 class="achievement-title">IIT Guwahati Convolve 4.0 – Round 2</h3>
+        <p class="achievement-desc">Shortlisted for Round 2 of Convolve 4.0, a Pan-IIT AI/ML Hackathon organized by the Consulting & Analytics Club, IIT Guwahati.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-green">IIT Guwahati</span> <span class="badge badge-magenta">Pan-IIT AI/ML</span></div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🔥</div>
+        <h3 class="achievement-title">LeetCode – 700+ Problems Solved</h3>
+        <p class="achievement-desc">Solved over 700 algorithmic problems on LeetCode spanning arrays, trees, graphs, dynamic programming, and system design, building a strong competitive programming foundation.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-cyan">700+ Problems</span></div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">⭐</div>
+        <h3 class="achievement-title">CodeChef – 750+ Problems & Legendary Streak</h3>
+        <p class="achievement-desc">Solved 750+ problems on CodeChef and maintained a 365-day uninterrupted coding streak, earning the coveted Legendary Streak Badge.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-orange">750+ Problems</span> <span class="badge badge-green">365-Day Streak</span></div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🎯</div>
+        <h3 class="achievement-title">IIT Madras Hackathon Participant</h3>
+        <p class="achievement-desc">Participated in the prestigious IIT Madras hackathon, showcasing innovative problem-solving and technical skills at one of India's top engineering institutions.</p>
+        <div style="margin-top:1rem;"><span class="badge badge-blue">IIT Madras</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== CERTIFICATIONS PAGE ==================== -->
+<div id="certifications" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 06. certifications</p>
+      <h2 class="section-title">Credentials</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">📡</div>
+        <div class="cert-body">
+          <h4>Internet of Things</h4>
+          <p>NPTEL · IIT Certification</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div class="cert-body">
+          <h4>AI Fundamentals with IBM</h4>
+          <p>IBM Skills Build</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div class="cert-body">
+          <h4>Microsoft Azure Fundamentals</h4>
+          <p>Microsoft Azure</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div class="cert-body">
+          <h4>TCS iON Career Edge – Young Professional</h4>
+          <p>TCS iON</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔒</div>
+        <div class="cert-body">
+          <h4>Introduction to Cybersecurity</h4>
+          <p>IBM Skills Build</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💡</div>
+        <div class="cert-body">
+          <h4>Introduction to Modern AI</h4>
+          <p>IBM Skills Build</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💼</div>
+        <div class="cert-body">
+          <h4>TCS iON Career Edge – Interview & Job</h4>
+          <p>TCS iON</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⌨️</div>
+        <div class="cert-body">
+          <h4>Junior Grade Typewriting (English, 30 WPM)</h4>
+          <p>Government of Tamil Nadu · 2021</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== RESUME PAGE ==================== -->
+<div id="resume" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 07. resume</p>
+      <h2 class="section-title">My Resume</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="resume-container">
+      <div class="resume-preview glass-card">
+        <div class="resume-icon">📄</div>
+        <h3 class="resume-title">NAGA POOJITH T N</h3>
+        <p class="resume-subtitle">Aspiring Software Engineer | Competitive Programmer | AI & IoT Developer<br>B.E. CSE · Chennai Institute of Technology · 2024-2028</p>
+        <div class="resume-actions">
+          <a href="NAGA_POOJITH_T_N_FlowCV_Resume_2026-03-14__6_.pdf" download class="btn btn-primary"><span>↓</span> Download Resume</a>
+          <a href="NAGA_POOJITH_T_N_FlowCV_Resume_2026-03-14__6_.pdf" target="_blank" class="btn btn-outline"><span>⊞</span> View Full Screen</a>
+        </div>
+      </div>
+      <div class="resume-highlights">
+        <div class="resume-highlight">
+          <h4>Education</h4>
+          <p>B.E. CSE · CIT · 2024–2028</p>
+        </div>
+        <div class="resume-highlight">
+          <h4>Internships</h4>
+          <p>4 internships in AI/ML, IoT, Web Dev & Software</p>
+        </div>
+        <div class="resume-highlight">
+          <h4>Projects</h4>
+          <p>5 major projects across IoT, AI, Blockchain, NLP</p>
+        </div>
+        <div class="resume-highlight">
+          <h4>Coding</h4>
+          <p>700+ LeetCode · 750+ CodeChef · 365-day streak</p>
+        </div>
+        <div class="resume-highlight">
+          <h4>Hackathons</h4>
+          <p>IIT Delhi · IIT Guwahati · Cardano Asia Finalist</p>
+        </div>
+        <div class="resume-highlight">
+          <h4>Languages</h4>
+          <p>English · Hindi · Tamil · Telugu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="contact" class="page">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-tag">// 08. contact</p>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Build Something Amazing</h3>
+        <p>Open to internship opportunities, project collaborations, and hackathon teams. Don't hesitate to reach out — I respond fast!</p>
+        <a class="contact-item" href="mailto:nagapoojith27@gmail.com">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <h4>EMAIL</h4>
+            <p>nagapoojith27@gmail.com</p>
+          </div>
+        </a>
+        <a class="contact-item" href="tel:+919092916192">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <h4>PHONE</h4>
+            <p>+91 9092916192</p>
+          </div>
+        </a>
+        <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=Chennai%2C+Tamil+Nadu" target="_blank" rel="noopener noreferrer">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>LOCATION</h4>
+            <p>Chennai, Tamil Nadu, India</p>
+          </div>
+        </a>
+        <div class="contact-socials">
+          <a href="https://github.com/nagapoojith" target="_blank" class="contact-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.01-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.21.7.82.58C20.56 21.8 24 17.31 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/naga-poojith-11a1842ba?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="contact-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://leetcode.com/nagapoojith27" target="_blank" class="contact-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+            LeetCode
+          </a>
+          <a href="https://www.codechef.com/users/nagapoojith27" target="_blank" class="contact-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.257.004C5.23.287.488 5.23.035 11.257c-.453 6.168 4.38 11.6 10.548 11.6h2.917c6.168 0 11-5.432 10.548-11.6C23.595 5.23 18.853.287 12.826.004h-1.57zm-.256 1.94h2.08c5.148.27 9.137 4.52 9.025 9.653-.118 5.37-4.562 9.676-9.934 9.535-5.373.14-9.817-4.165-9.934-9.535-.115-5.134 3.872-9.383 9.02-9.654l-.257.001z"/></svg>
+            CodeChef
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>// Send Message</h3>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">YOUR NAME</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">YOUR EMAIL</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">SUBJECT</label>
+            <input type="text" id="subject" name="subject" placeholder="Internship Opportunity / Collaboration" />
+          </div>
+          <div class="form-group">
+            <label for="message">MESSAGE</label>
+            <textarea id="message" name="message" placeholder="Hey Naga, I'd like to discuss..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <span>⟶</span> SEND MESSAGE
+          </button>
+          <div class="form-msg" id="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- MAIN JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
