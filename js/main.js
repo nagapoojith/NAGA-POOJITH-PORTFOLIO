@@ -46,47 +46,93 @@ document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el =>
 // ==================== NAVIGATION ====================
 const navLinks = document.querySelectorAll('.nav-links a');
 const pages = document.querySelectorAll('.page');
+const navMenu = document.querySelector('.nav-links');
+const navHamburger = document.querySelector('.nav-hamburger');
+const activatedSections = new Set();
 
-function showPage(pageId) {
-  pages.forEach(p => p.classList.remove('active'));
-  navLinks.forEach(a => a.classList.remove('active'));
+function setActiveNav(pageId) {
   const target = document.getElementById(pageId);
-  if (target) {
-    target.classList.add('active');
-    window.scrollTo(0, 0);
-  }
+  if (!target) return;
+
+  pages.forEach(p => p.classList.toggle('active', p.id === pageId));
   navLinks.forEach(a => {
-    if (a.dataset.page === pageId) a.classList.add('active');
+    a.classList.toggle('active', a.dataset.page === pageId);
   });
-  if (pageId === 'home') initThreeJS();
-  if (pageId === 'skills') animateSkillBars();
-  if (pageId === 'achievements') animateCounters();
-  observeTimeline();
-  history.pushState({page: pageId}, '', '#' + pageId);
 }
+
+function runSectionAnimations(pageId) {
+  if (pageId === 'skills') animateSkillBars();
+
+  if (pageId === 'achievements' && !activatedSections.has(pageId)) {
+    animateCounters();
+  }
+
+  if (pageId === 'internships' && !activatedSections.has(pageId)) {
+    observeTimeline();
+  }
+
+  activatedSections.add(pageId);
+}
+
+function scrollToSection(pageId, pushHash = true) {
+  const target = document.getElementById(pageId);
+  if (!target) return;
+
+  setActiveNav(pageId);
+  runSectionAnimations(pageId);
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  if (pushHash) {
+    history.pushState({ page: pageId }, '', '#' + pageId);
+  }
+}
+
+window.showPage = scrollToSection;
 
 navLinks.forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
-    showPage(a.dataset.page);
-    // close mobile menu
-    document.querySelector('.nav-links').classList.remove('open');
+    scrollToSection(a.dataset.page);
+    navMenu.classList.remove('open');
   });
 });
 
-document.querySelector('.nav-hamburger').addEventListener('click', () => {
-  document.querySelector('.nav-links').classList.toggle('open');
+if (navHamburger) {
+  navHamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+}
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  const visibleEntries = entries
+    .filter(entry => entry.isIntersecting)
+    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+  if (!visibleEntries.length) return;
+
+  const currentSection = visibleEntries[0].target.id;
+  setActiveNav(currentSection);
+  runSectionAnimations(currentSection);
+}, {
+  threshold: [0.3, 0.5, 0.7],
+  rootMargin: '-20% 0px -35% 0px'
 });
+
+pages.forEach(page => sectionObserver.observe(page));
 
 // Handle browser back/forward
 window.addEventListener('popstate', e => {
   const page = (e.state && e.state.page) || 'home';
-  showPage(page);
+  scrollToSection(page, false);
 });
 
 // Navigate from hash on load
 const hash = window.location.hash.replace('#', '');
-showPage(hash || 'home');
+setActiveNav('home');
+runSectionAnimations('home');
+if (hash) {
+  setTimeout(() => scrollToSection(hash, false), 150);
+}
 
 // ==================== THREE.JS BACKGROUND ====================
 let threeInit = false;
@@ -95,7 +141,7 @@ let threeRenderer = null, threeScene = null, threeCamera = null, threeShapes = [
 let threeMouseX = 0, threeMouseY = 0;
 
 function threeAnimate() {
-  if (!document.getElementById('home').classList.contains('active')) {
+  if (!threeRenderer || !threeScene || !threeCamera) {
     threeAnimating = false;
     return;
   }
@@ -194,53 +240,99 @@ function initThreeJS() {
 const pCanvas = document.getElementById('particles-canvas');
 if (pCanvas) {
   const pCtx = pCanvas.getContext('2d');
-  pCanvas.width = window.innerWidth;
-  pCanvas.height = window.innerHeight;
+  let stars = [];
+  let shootingStars = [];
+  let pointerOffsetX = 0;
+  let pointerOffsetY = 0;
 
-  const particles = Array.from({ length: 80 }, () => ({
-    x: Math.random() * pCanvas.width,
-    y: Math.random() * pCanvas.height,
-    vx: (Math.random() - 0.5) * 0.4,
-    vy: (Math.random() - 0.5) * 0.4,
-    r: Math.random() * 1.5 + 0.5,
-    a: Math.random() * 0.4 + 0.1
-  }));
+  function createStar(width, height) {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 1.8 + 0.4,
+      speed: Math.random() * 0.2 + 0.03,
+      alpha: Math.random() * 0.6 + 0.2,
+      twinkle: Math.random() * Math.PI * 2,
+      depth: Math.random() * 0.8 + 0.2
+    };
+  }
+
+  function resetStarfield() {
+    pCanvas.width = window.innerWidth;
+    pCanvas.height = window.innerHeight;
+
+    const count = Math.max(120, Math.min(260, Math.floor((pCanvas.width * pCanvas.height) / 9000)));
+    stars = Array.from({ length: count }, () => createStar(pCanvas.width, pCanvas.height));
+    shootingStars = [];
+  }
+
+  function spawnShootingStar() {
+    if (shootingStars.length >= 2 || Math.random() > 0.015) return;
+
+    shootingStars.push({
+      x: Math.random() * pCanvas.width * 0.7,
+      y: Math.random() * pCanvas.height * 0.4,
+      length: Math.random() * 120 + 90,
+      speedX: Math.random() * 10 + 8,
+      speedY: Math.random() * 5 + 3,
+      alpha: 0.9
+    });
+  }
 
   function drawParticles() {
     pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-    particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > pCanvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > pCanvas.height) p.vy *= -1;
+
+    stars.forEach(star => {
+      star.y += star.speed;
+      star.twinkle += 0.02;
+
+      if (star.y > pCanvas.height + 2) {
+        Object.assign(star, createStar(pCanvas.width, pCanvas.height), { y: -4 });
+      }
+
+      const alpha = star.alpha + Math.sin(star.twinkle) * 0.18;
+      const x = star.x + pointerOffsetX * star.depth;
+      const y = star.y + pointerOffsetY * star.depth;
+
       pCtx.beginPath();
-      pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      pCtx.fillStyle = `rgba(0,245,255,${p.a})`;
+      pCtx.arc(x, y, star.size, 0, Math.PI * 2);
+      pCtx.fillStyle = `rgba(235, 245, 255, ${Math.max(0.15, alpha)})`;
+      pCtx.fill();
+
+      pCtx.beginPath();
+      pCtx.arc(x, y, star.size * 4, 0, Math.PI * 2);
+      pCtx.fillStyle = `rgba(0, 245, 255, ${Math.max(0, alpha - 0.25) * 0.18})`;
       pCtx.fill();
     });
-    // connect nearby
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 120) {
-          pCtx.beginPath();
-          pCtx.strokeStyle = `rgba(0,245,255,${0.08 * (1 - d/120)})`;
-          pCtx.lineWidth = 0.5;
-          pCtx.moveTo(particles[i].x, particles[i].y);
-          pCtx.lineTo(particles[j].x, particles[j].y);
-          pCtx.stroke();
-        }
-      }
-    }
+
+    spawnShootingStar();
+    shootingStars = shootingStars.filter(star => star.alpha > 0);
+
+    shootingStars.forEach(star => {
+      pCtx.beginPath();
+      pCtx.moveTo(star.x, star.y);
+      pCtx.lineTo(star.x - star.length, star.y - star.length * 0.35);
+      pCtx.strokeStyle = `rgba(255, 255, 255, ${star.alpha})`;
+      pCtx.lineWidth = 1.4;
+      pCtx.stroke();
+
+      star.x += star.speedX;
+      star.y += star.speedY;
+      star.alpha -= 0.02;
+    });
+
     requestAnimationFrame(drawParticles);
   }
+
+  document.addEventListener('mousemove', e => {
+    pointerOffsetX = (e.clientX / window.innerWidth - 0.5) * 10;
+    pointerOffsetY = (e.clientY / window.innerHeight - 0.5) * 6;
+  });
+
+  resetStarfield();
   drawParticles();
 
-  window.addEventListener('resize', () => {
-    pCanvas.width = window.innerWidth;
-    pCanvas.height = window.innerHeight;
-  });
+  window.addEventListener('resize', resetStarfield);
 }
 
 // ==================== TYPING ANIMATION ====================
@@ -361,3 +453,6 @@ document.querySelectorAll('.glass-card, .skill-card, .cert-card, .achievement-ca
   el.style.opacity = '0';
   revealObs.observe(el);
 });
+
+initThreeJS();
+observeTimeline();
